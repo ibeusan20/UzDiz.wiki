@@ -108,9 +108,140 @@ Korisniku se daje mogućnost da izvrši sljedeće komande za aktivnosti:
 Pregled turističkih aranžmana uz mogućnost definiranja razdoblja
 * Sintaksa: ITAK [od do]
 * Primjer: ITAK
-* Opis primjera: Ispis podataka s turističkim aranžmanima u obliku tablice bez definiranog razdoblja (Oznaka, Naziv, Početni datum, Završni datum, Vrijeme kretanja, Vrijeme povratka, Cijena, Min broj putnika, Maks broj putnika, status).
+    * Opis primjera: Ispis podataka s turističkim aranžmanima u obliku tablice bez definiranog razdoblja (Oznaka, Naziv, Početni datum, Završni datum, Vrijeme kretanja, Vrijeme povratka, Cijena, Min broj putnika, Maks broj putnika, status).
 * Primjer: ITAK 1.10.2025. 31.12.2025.
 * Opis primjera: Ispis podataka s turističkim aranžmanima u obliku tablice za zadano
 razdoblje od 1.10.2025. do 31.12.2025. (Oznaka, Naziv, Početni
 datum, Završni datum, Vrijeme kretanja, Vrijeme povratka, Cijena,
 Min broj putnika, Maks broj putnika, status).
+
+Pregled turističkog aranžmana
+* Sintaksa: ITAP oznaka
+* Primjer: ITAP 1
+    * Opis primjera: Ispis podataka za odabrani turistički aranžman (Oznaka, Naziv, Program, Početni datum, Završni datum, Vrijeme kretanja, Vrijeme povratka, Cijena, Min broj putnika, Maks broj putnika, Broj noćenja, Doplata za jednokrevetnu sobu, Prijevoz, Broj doručka, Broj ručkova, Broj večera, status).
+
+Pregled rezervacija za turistički aranžman
+* Sintaksa: IRTA oznakaAranžmana [PA|Č|O|OD]
+    * PA - primljene i aktivne rezervacije
+    * Č - rezervacije na čekanju
+    * O - otkazane rezervacije
+    * OD - odgođene rezervacije
+* Primjer: IRTA 1 PA
+    * Opis primjera: Ispis podataka o primljenim i aktivnim rezervacijama za turistički qranžman u obliku tablice (Ime, Prezime, Datum i vrijeme, Vrsta).
+* Primjer: IRTA 1 Č
+    * Opis primjera: Ispis podataka o rezervacijama na čekanju za turistički aranžman u obliku tablice (Ime, Prezime, Datum i vrijeme, Vrsta).
+* Primjer: IRTA 1 PAČO
+    * Opis primjera: Ispis podataka o primljenim i aktivnim rezervacijama, rezervacijama na čekanju i otkazanim rezervacijama za turistički aranžman u obliku tablice (Ime, Prezime, Datum i vrijeme, Vrsta, Datum i vrijeme otkaza).
+* Primjer: IRTA 1 ODO
+    * Opis primjera: Ispis podataka o odgođenim i otkazanim rezervacijama za turistički aranžman u obliku tablice (Ime, Prezime, Datum i vrijeme, Vrsta, Datum i vrijeme otkaza).
+
+Pregled rezervacija za osobu
+* Sintaksa: IRO ime prezime
+* Primjer: IRO Lea Novak
+* Opis primjera: Ispis rezervacija osobe Lea Novak u obliku tablice (Datum i vrijeme, Oznaka aranžmana, Naziv aranžmana, Vrsta).
+
+Otkaz rezervacije za turistički aranžman
+* Sintaksa: ORTA ime prezime oznaka
+* Primjer: ORTA Lea Novak 3
+* Opis primjera: Otkaz rezervacije Lee Novak za turistički aranžman s oznakom 3. Ispisuje se da li je uspješno obavljen otkaz rezervacije
+
+Dodavanje rezervacije za turistički aranžman
+* Sintaksa: DRTA ime prezime oznaka datum vrijeme
+* Primjer: DRTA Damir Klarić 3 21.10.2025 10:27:41
+* Opis primjera: Dodana rezervacija Damira Klarića za turistički aranžman s oznakom 3 u 21.10.2025 10:27:41. Ispisuje se da li je uspješno obavljeno dodavanje rezervacije
+
+Otkaz turističkog aranžmana
+* Sintaksa: OTA oznaka
+* Primjer: OTA 3
+* Opis primjera: Otkaz turističkog aranžmana s oznakom 3.
+    * Potrebno je otkazati sve rezervacije tog turističkog aranžmana i ažurirati rezervacije osobe čija je rezervacija otkazana
+    * Ispisuje se da li je uspješno obavljen otkaz turističkog aranžmana.
+
+Postavljanje načina sređivanja podataka kod ispisa u obliku tablica
+* Sintaksa: IP [N|S]
+    * N - podaci se ispisuju u kronološkom redoslijedu (prvo stari, zatim novi). To je inicijalni način ispisa.
+    * S - podaci se ispisuju u obrnutom kronološkom redoslijedu (prvo novi, zatim stari)
+* Primjer: IP N
+* Opis primjera: Postavljanje ispisa u kronološkom redoslijedu.
+
+Brisanje podataka o aranžmanima ili rezervacijama
+* Sintaksa: BP [A|R]
+    * A - aranžmani
+    * R - rezervacije
+* Primjer: BP A
+* Opis primjera: Brisanje svih aranžmana (i njihovih rezervacija)
+* Primjer: BP R
+* Opis primjera: Brisanje svih rezervacija.
+
+Učitavanje podataka o aranžmanima ili rezervacijama iz datoteke
+* Sintaksa: UP [A|R] nazivDatoteke
+    * A - aranžmani
+    * R - rezervacije
+* Primjer: UP A DZ_3_aranzmani_1.csv
+* Opis primjera: Učitavanje novih aranžmana iz datoteke DZ_3_aranzmani_1.csv.
+* Primjer: UP R DZ_3_rezervacije_ 1.csv
+* Opis primjera: Učitavanje novih aranžmana iz datoteke DZ_3_rezervacije_1.csv.
+
+Ispis statističkih podataka za aranžmane uz mogućnost definiranja razdoblja
+* Sintaksa: ITAS [od do]
+* Primjer: ITAS
+* Opis primjera: Ispis statističkih podataka o turističkim aranžmanima u obliku tablice bez definiranog razdoblja (ukupan broj rezervacija, broj aktivnih rezervacija, broj rezervacija na čekanju, broj odgođenih rezervacija, broj otkazanih rezervacija, ukupan prihod aranžmana = broj aktivnih rezervacija * cijena aranžmana).
+* Primjer: ITAS 1.10.2025. 31.12.2025.
+* Opis primjera: Ispis statističkih podataka o turističkim aranžmanima u obliku tablice za zadano razdoblje od 1.10.2025. do 31.12.2025. (ukupan broj rezervacija, broj aktivnih rezervacija, broj rezervacija na čekanju, broj odgođenih rezervacija, broj otkazanih rezervacija, ukupan prihod aranžmana).
+
+Pretraživanje podataka u aranžmanima i rezervacijama primjenom uzorka dizajna Visitor
+* Sintaksa: PPTAR [A|R] riječ
+    * A - aranžmani
+    * R - rezervacije
+* Primjer: PPTAR A skijanje
+* Opis primjera: Ispis naziva svih turističkih aranžmana koji u nazivu i/ili opisu programa sadrže traženu riječ (kao cijelu riječ ili dio riječi). Razlikuju se male i velika slova.
+* Primjer: PPTAR R Lea
+* Opis primjera: Ispis podataka o rezervacijama u kojima se nalazi osoba koja u imenu i/ili prezimenu sadrži riječ. Razlikuju se male i velika slova.
+
+Pohranjivanje odabranog turističkog aranžmana i njegovih rezervacija u spremište primjenom uzoraka dizajna Memento i Command
+* Sintaksa: PSTAR oznaka
+* Primjer: PSTAR 3
+* Opis primjera: Spremanje turističkog aranžmana s oznakom 3 kao i svih njegovih rezervacija.
+
+Vraćanje iz spremišta zadnje spremljenog stanja turističkog aranžmana i njegovih rezervacija primjenom uzoraka dizajna Memento i Command
+* Sintaksa: VSTAR oznaka
+* Primjer: VSTAR 3
+* Opis primjera: Vraćanje turističkog aranžmana s oznakom 3 kao i svih njegovih rezervacija.
+
+Pretplata za informacije o promjenama turističkog aranžmana i/ili njegovih rezervacija
+* Sintaksa: PTAR ime prezime oznaka
+* Primjer: PTAR Lea Novak 3
+* Opis primjera: Osoba Lea Novak pretplatila se za informacije o turističkom aranžmanu s oznakom 3 te njegovim rezervacijama. Kod promjene prvo se prikazuju podaci o osobi, zatim oznaka turističkog aranžmana i na kraju opis nastale promjene na turističkom aranžmanu i/ili njegovim rezervacijama.
+
+Ukidanje pretplata za informacije o promjenama turističkog aranžmana i/ili njegovih rezervacija
+○ Sintaksa: UPTAR [ime prezime oznaka] | [oznaka]
+* Primjer: UPTAR Lea Novak 3
+* Opis primjera: Ukida se pretplata osobe Lea Novak za informacije o turističkom aranžmanu s oznakom 3 te njegovim rezervacijama.
+* Primjer: UPTAR 3
+* Opis primjera: Ukidaju se pretplate svih osoba za informacije o turističkom aranžmanu s oznakom 3 te njegovim rezervacijama.
+
+Prekid rada programa
+* Sintaksa: Q
+
+Potrebno je dodati vlastitu funkcionalnost (aktivnost/komandu) projektu tako da se koristi GOF uzorak Decorator. To znači da je u dokumentaciju projekta potrebno dodati opis funkcionalnosti koja nije zadana u opisu zadaće i koja će se realizirati zadanim GOF uzorkom.
+
+Potrebno je dodati vlastitu funkcionalnost (ne smije biti nova komanda) projektu tako da se koristi GOF uzorak Chain-of-Responsibility. To znači da je u dokumentaciju projekta potrebno dodati opis funkcionalnosti koja nije zadana u opisu zadaće i koja će se realizirati zadanim GOF uzorkom.
+
+Potrebno je napraviti program tj. aplikaciju za komandni/linijski mod/terminal u operacijskom sustavu putem kojeg će se izvršiti opisane akcije. Program se NEĆE izvršavati putem razvojnog alata (IDE). Aplikacija NE smije biti s grafičkim korisničkim sučeljem. Kod izvršavanja programa NE smiju se ispisivati nepotrebni podaci (ostaci od testiranja i sl).
+
+Kod izvršavanja programa upisuju se argumente/opcije i nazivi datoteka s podacima (u jednoj liniji). Npr:
+> java -jar /home/UzDiz/DZ_3/pperic_zadaca_3/pperic_zadaca_3_app/target/pperic_ zadaca_3_app.jar --jdr
+> java -jar /home/UzDiz/DZ_3/pperic_zadaca_3/pperic_zadaca_3_app/target/pperic_ zadaca_3_app.jar --ta DZ_3_aranzmani.csv --vdr
+> java -jar /home/UzDiz/DZ_3/pperic_zadaca_3/pperic_zadaca_3_app/target/pperic_ zadaca_3_app.jar --ta DZ_3_aranzmani.csv --rta DZ_3_rezervacije.csv --jdr
+
+Argumenti/opcije i nazivi datoteka nisu obavezni kod pokretanja programa. Ako su upisane nepoznate opcije tada treba javiti informaciju o tome i prekinuti rad programa. Redoslijed opcija je proizvoljan kod unosa komandne linije tako da treba voditi brigu kod obrade primljenih podataka. Vrijednosti za argumente/opcije su proizvoljne tako da će tijekom prezentacije zadaća biti neke druge, a treće kod testiranja i bodovanja zadaća. Nazivi datoteka mogu biti drugačiji nego što su ovdje prikazani.
+
+Za izvršavanje programa prvo je potrebno postaviti da je važeći direktorij/mapa onaj na kojem se nalaze podaci (npr.: cd /home/UzDiz/DZ_3/podaci). To će biti mjesto s kojeg se izvršava program tako da nazivi datoteka s podacima ne smiju sadržavati putanju. Zbog toga se kod izvršavanja programa mora nalaziti putanja do njegove izvršne verzije (npr.: /home/UzDiz/DZ_3/pperic_zadaca_3/target/pperic_zadaca_3.jar).
+
+> java -jar /home/UzDiz/DZ_3/pperic_zadaca_3/pperic_zadaca_3_app/target/pperic_ zadaca_3_app.jar --rta DZ_3_rezervacije.csv --ta DZ_3_aranzmani.csv --vdr
+
+U ishodišnom direktoriju roditeljskog projekta treba priložiti datoteku dokumentacije {LDAP_korisničko_ime}_zadaca_3.pdf kako je opisano u dokumentima „Preporuke u vezi zadaća“ i „Opći model ocjenjivanja zadaća“.
+
+Napomena: smiju se koristiti svi uzorci dizajna koji su obrađeni na nastavi. Ne smiju se koristiti ugrađene osobine odabranog programskog jezika za realizaciju funkcionalnosti pojedinih uzoraka dizajna. Ne smiju se koristite dodatne biblioteke/knjižnice klasa osim {LDAP_korisnik}_zadaca_3_lib koja je zadana u opisu zadaće.
+
+Programski kod (klase, atributi i metode klasa, varijable, konstante, komentari i sl.) pišu se na hrvatskom jeziku. Metode u klasama NE smiju imati više od 30 linija programskog koda, u što se ne broji definiranje metode, njenih argumenata i lokalnih varijabli. U jednoj liniji može biti jedna instrukcija. Linija ne može imati više od 120 znakova. Ne broji se linija u kojoj je samo vitičasta zagrada ili je prazna linija. Ne broje se linije u kojima se nalazi komentar osim u slučaju da se u komentaru nalazi programski kod. Prekoračenja spomenutih ograničenja donose penalizacijske bodove.
