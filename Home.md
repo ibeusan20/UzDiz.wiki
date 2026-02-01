@@ -105,6 +105,8 @@ Svaki ispis podataka počinje ispisom komande (i njenih parametara) koja je pozv
 
 Korisniku se daje mogućnost da izvrši sljedeće komande za aktivnosti:
 
+# Aktivnosti
+
 Pregled turističkih aranžmana uz mogućnost definiranja razdoblja
 * Sintaksa: ITAK [od do]
 * Primjer: ITAK
@@ -223,7 +225,11 @@ Ukidanje pretplata za informacije o promjenama turističkog aranžmana i/ili nje
 Prekid rada programa
 * Sintaksa: Q
 
+# Vlastita funkcionalnost
+
 Potrebno je dodati vlastitu funkcionalnost (aktivnost/komandu) projektu tako da se koristi GOF uzorak Decorator. To znači da je u dokumentaciju projekta potrebno dodati opis funkcionalnosti koja nije zadana u opisu zadaće i koja će se realizirati zadanim GOF uzorkom.
+
+# Općenito
 
 Potrebno je dodati vlastitu funkcionalnost (ne smije biti nova komanda) projektu tako da se koristi GOF uzorak Chain-of-Responsibility. To znači da je u dokumentaciju projekta potrebno dodati opis funkcionalnosti koja nije zadana u opisu zadaće i koja će se realizirati zadanim GOF uzorkom.
 
@@ -231,7 +237,9 @@ Potrebno je napraviti program tj. aplikaciju za komandni/linijski mod/terminal u
 
 Kod izvršavanja programa upisuju se argumente/opcije i nazivi datoteka s podacima (u jednoj liniji). Npr:
 > java -jar /home/UzDiz/DZ_3/pperic_zadaca_3/pperic_zadaca_3_app/target/pperic_ zadaca_3_app.jar --jdr
+
 > java -jar /home/UzDiz/DZ_3/pperic_zadaca_3/pperic_zadaca_3_app/target/pperic_ zadaca_3_app.jar --ta DZ_3_aranzmani.csv --vdr
+
 > java -jar /home/UzDiz/DZ_3/pperic_zadaca_3/pperic_zadaca_3_app/target/pperic_ zadaca_3_app.jar --ta DZ_3_aranzmani.csv --rta DZ_3_rezervacije.csv --jdr
 
 Argumenti/opcije i nazivi datoteka nisu obavezni kod pokretanja programa. Ako su upisane nepoznate opcije tada treba javiti informaciju o tome i prekinuti rad programa. Redoslijed opcija je proizvoljan kod unosa komandne linije tako da treba voditi brigu kod obrade primljenih podataka. Vrijednosti za argumente/opcije su proizvoljne tako da će tijekom prezentacije zadaća biti neke druge, a treće kod testiranja i bodovanja zadaća. Nazivi datoteka mogu biti drugačiji nego što su ovdje prikazani.
