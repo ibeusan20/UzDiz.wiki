@@ -26,6 +26,7 @@ Struktura .zip datoteke predane zadaće treba biti sljedeća:
 * module {LDAP_korisnik}_zadaca_3_app i {LDAP_korisnik}_zadaca_3_lib
 Svaki spomenuti modul ima i svoj pom.xml te je struktura src/main...
 
+![dz3 drawio](https://github.com/user-attachments/assets/2f54f259-3b51-4daa-9049-2279611c8fce)
 
 # Uvod
 
