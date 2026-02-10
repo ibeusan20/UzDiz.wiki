@@ -248,8 +248,9 @@ Za izvršavanje programa prvo je potrebno postaviti da je važeći direktorij/ma
 
 > java -jar /home/UzDiz/DZ_3/pperic_zadaca_3/pperic_zadaca_3_app/target/pperic_ zadaca_3_app.jar --rta DZ_3_rezervacije.csv --ta DZ_3_aranzmani.csv --vdr
 
-U ishodišnom direktoriju roditeljskog projekta treba priložiti datoteku dokumentacije {LDAP_korisničko_ime}_zadaca_3.pdf kako je opisano u dokumentima „Preporuke u vezi zadaća“ i „Opći model ocjenjivanja zadaća“.
 
-Napomena: smiju se koristiti svi uzorci dizajna koji su obrađeni na nastavi. Ne smiju se koristiti ugrađene osobine odabranog programskog jezika za realizaciju funkcionalnosti pojedinih uzoraka dizajna. Ne smiju se koristite dodatne biblioteke/knjižnice klasa osim {LDAP_korisnik}_zadaca_3_lib koja je zadana u opisu zadaće.
+Ne koriste se koristite dodatne biblioteke/knjižnice klasa osim {LDAP_korisnik}_zadaca_3_lib koja je zadana u opisu zadaće.
+
+Napomena i upute kojih bi se bilo dobro držati: 
 
 Programski kod (klase, atributi i metode klasa, varijable, konstante, komentari i sl.) pišu se na hrvatskom jeziku. Metode u klasama NE smiju imati više od 30 linija programskog koda, u što se ne broji definiranje metode, njenih argumenata i lokalnih varijabli. U jednoj liniji može biti jedna instrukcija. Linija ne može imati više od 120 znakova. Ne broji se linija u kojoj je samo vitičasta zagrada ili je prazna linija. Ne broje se linije u kojima se nalazi komentar osim u slučaju da se u komentaru nalazi programski kod. Prekoračenja spomenutih ograničenja donose penalizacijske bodove.
